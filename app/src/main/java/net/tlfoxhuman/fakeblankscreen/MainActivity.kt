@@ -13,26 +13,22 @@ package net.tlfoxhuman.fakeblankscreen
 
 import android.app.Activity
 import android.app.PendingIntent
-import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
 import android.service.quicksettings.TileService
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+import android.view.WindowManager
 import androidx.annotation.RequiresApi
 
 class MainActivity : Activity() {
 
-    private lateinit var wakelock: PowerManager.WakeLock
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        wakelock = (getSystemService(Context.POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK,"MainActivity:FakeBlankScreenIsActive")
-        wakelock.acquire()
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             fun goFullscreen() {
@@ -55,14 +51,6 @@ class MainActivity : Activity() {
                 systemBarsBehavior = BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
         }
-
-
-
-    }
-
-    override fun onDestroy() {
-        wakelock.release()
-        super.onDestroy()
     }
 }
 
